@@ -1,0 +1,40 @@
+# Example custom format: .VKN
+# A format with encryption, compression, transforms, and chunk structure.
+# Use: frankenfile define VKN --from-yaml examples/vkn_format.yaml
+
+name: VKN
+version: 3
+category: custom
+
+magic_bytes: "56 4B 4E 00"
+
+metadata_fields:
+  - author
+  - created
+  - description
+  - project
+  - classification
+
+chunks:
+  enabled: true
+  block_size: 512
+  label_size: 4
+  checksum: crc32
+
+compression: zlib
+
+transforms:
+  - type: xor
+    key: "deadbeef"
+  - type: bit_shift
+    amount: 3
+  - type: interleave
+    factor: 2
+
+encryption:
+  method: aes-256
+  key_derivation: argon2
+
+footer_hex: "00 4E 4B 56"
+
+checksum: sha256

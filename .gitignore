@@ -1,0 +1,8 @@
+**/__pycache__/
+frankenfile.egg-info/
+formats/
+mess/
+*.bmp
+*.wav
+*.png
+*.vkn

@@ -1,0 +1,27 @@
+# Example custom format: .OKO
+# A simpler obfuscation-only format with no encryption.
+# Use: frankenfile define OKO --from-yaml examples/oko_format.yaml
+
+name: OKO
+version: 1
+category: custom
+
+magic_bytes: "0B 5C 0B"
+
+metadata_fields:
+  - author
+  - created
+
+chunks:
+  enabled: false
+
+compression: none
+
+transforms:
+  - type: xor
+    key: "c0ffee42"
+  - type: reverse
+
+footer_hex: "B0 C5 B0"
+
+checksum: crc32

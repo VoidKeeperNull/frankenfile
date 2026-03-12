@@ -1,6 +1,6 @@
 # Frankenfile
 
-> **Developed with AI assistance (Claude by Anthropic).** Architecture, design decisions, and implementation direction were driven by the developer throughout — Claude was used as a pair-programming and documentation tool.
+> **Developed with AI assistance (Claude by Anthropic).** Architecture, design decisions, and implementation direction were driven by the developer throughout — Claude was used as a pair-programming and documentation tool. This project was made a bit of time ago. This project, along with most others on my page, were sitting on my drive and I figured I should post them here.
 
 A command-line utility that performs byte-level file format conversion by swapping file headers rather than transcoding content. Frankenfile strips the header from a source file and replaces it with the header of the target format, producing a technically valid output file whose content is the raw data of the original.
 
